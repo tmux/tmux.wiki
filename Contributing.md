@@ -52,6 +52,9 @@ items, to avoid any duplication of effort.
 
 ### Small things
 
+- ([#4127](https://github.com/tmux/tmux/issues/4127)) Support requesting OSC 12
+  from outside terminal like OSC 10 and 11.
+
 - ([#3488](https://github.com/tmux/tmux/issues/3488)) Allow entering and
   scrolling in copy mode when read only.
 
