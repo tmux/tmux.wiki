@@ -244,11 +244,6 @@ items, to avoid any duplication of effort.
   up with tagging. Maybe keys to break/join/move without leaving tree mode?
   Also dragging would be nice.
 
-- Marked positions in history. Could use the same prompt-detection escape
-  sequences as iTerm2. Could be listed by capture-pane and also a menu to jump
-  to marks in copy mode. ([#1042](https://github.com/tmux/tmux/issues/1042)) is
-  related and also has some code to display a marker line.
-
 - Make the command prompt able to take up multiple lines.
 
 - ([#918](https://github.com/tmux/tmux/issues/918)) A way to specify how panes
