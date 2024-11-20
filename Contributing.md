@@ -268,6 +268,9 @@ items, to avoid any duplication of effort.
 
 - ([#3753](https://github.com/tmux/tmux/issues/3753)) Improve SIXEL placeholders.
 
+- ([#4236](https://github.com/tmux/tmux/issues/4236)) Option to turn off pane
+  borders entirely.
+
 ### Large things
 
 - More consistent command handling (at cost of breaking all configs);
