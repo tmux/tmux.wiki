@@ -138,6 +138,10 @@ items, to avoid any duplication of effort.
   added - with some sort of time limit, say at most once a second - or if that
   is tricky, just once a second.
 
+- ([#4264]https://github.com/tmux/tmux/issues/4264)) Add
+  copy-mode-selection-style for copy mode selection instead of using
+  mode-style.
+
 ### Medium things
 
 - ([#3655](https://github.com/tmux/tmux/issues/3655)) Ability to change popup
