@@ -138,7 +138,7 @@ items, to avoid any duplication of effort.
   added - with some sort of time limit, say at most once a second - or if that
   is tricky, just once a second.
 
-- ([#4264]https://github.com/tmux/tmux/issues/4264)) Add
+- ([#4264](https://github.com/tmux/tmux/issues/4264)) Add
   copy-mode-selection-style for copy mode selection instead of using
   mode-style.
 
