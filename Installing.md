@@ -154,6 +154,9 @@ Option|Description
 `--enable-utempter`|Use the utempter library if it is installed
 `--enable-utf8proc`|Use the utf8proc library if it is installed
 
+Note that `--enable-static` may require static libraries to be installed, for
+example on RHEL or CentOS the `glibc-static` package is required.
+
 ### Common problems
 
 #### configure says: `libevent not found` or `ncurses not found`
@@ -175,7 +178,7 @@ To force tmux to build without utf8proc, use `--disable-utf8proc`.
 On Linux, make sure `LD_LIBRARY_PATH` is set, or try a static build instead
 (give `--enable-static` to configure).
 
-#### `autogen.sh` complains about `AM_BLAH`
+#### `autogen.sh` complains about `AM_BLAH` or `PKG_MODULES`
 
 Make sure pkg-config is installed.
 
@@ -183,6 +186,11 @@ Make sure pkg-config is installed.
 
 Either no C compiler (gcc, clang) is installed, or it doesn't work - check
 there is nothing stupid in `CFLAGS` or `CPPFLAGS`.
+
+#### The build fails with an error about "conflicting type for `forkpty`"
+
+For static builds, make sure a static libc is available. On RHEL or CentOS the
+`glibc-static` package is required.
 
 ### AppImage package
 
