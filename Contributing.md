@@ -43,6 +43,8 @@ items, to avoid any duplication of effort.
 
   * using marked panes with tree mode
 
+  * changes to the extended keys documentation
+
 - The advanced use guide is unfinished and also needs these added for 3.2 and
   later:
 
@@ -51,6 +53,9 @@ items, to avoid any duplication of effort.
   * terminal-features
 
 ### Small things
+
+- ([#4357](https://github.com/tmux/tmux/issues/4357)) Make `?` or `h` display
+  key bindings in choose modes.
 
 - ([#4127](https://github.com/tmux/tmux/issues/4127)) Support requesting OSC 12
   from outside terminal like OSC 10 and 11.

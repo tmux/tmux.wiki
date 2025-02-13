@@ -1,5 +1,8 @@
 ## Modifier keys
 
+**As of tmux 3.5, this document is out of date; tmux now defaults to supporting
+`extended-keys` in a way similar to xterm.**
+
 Terminals support three modifier keys: `Ctrl`, `Meta` (usually `Alt` on modern
 keyboards) and `Shift`, but which keys support which modifiers and how they are
 represented to tmux varies between terminals. This document gives an overview
