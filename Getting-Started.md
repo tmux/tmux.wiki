@@ -270,7 +270,8 @@ pane.
 #### Help keys
 
 Every default tmux key binding has a short description to help remember what
-the key does. A list of all the keys can be seen by pressing `C-b ?`.
+the key does. A list of all the keys and their corresponding description texts
+can be seen by pressing `C-b ?`.
 
 <img src="images/tmux_list_keys.png" align="right" width=376 height=243>
 
