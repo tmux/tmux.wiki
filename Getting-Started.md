@@ -386,7 +386,7 @@ session.
 
 #### Listing sessions
 
-The `list-session` command (alias `ls`) shows a list of available sessions that
+The `list-sessions` command (alias `ls`) shows a list of available sessions that
 can be attached. This shows four sessions called `1`, `2`, `myothersession` and
 `mysession`:
 
@@ -496,8 +496,8 @@ There are several key bindings to change the current window of a session:
 
 * `C-b p` changes to the previous window in the window list by number.
 
-* `C-b l` changes to the last window, which is the window that was last the
-  current window before the window that is now.
+* `C-b l` changes to the last window, which is the window that was the current
+  window before the window that is now.
 
 These are all variations of the `select-window` command.
 
