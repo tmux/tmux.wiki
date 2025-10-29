@@ -145,6 +145,14 @@ items, to avoid any duplication of effort.
 
 ### Medium things
 
+- ([#4329])(https://github.com/tmux/tmux/issues/4329)) Support SIXEL in popups.
+
+- ([#4381])(https://github.com/tmux/tmux/issues/4381)) Allow middle splits to be
+  resized by `resize-pane`.
+
+- ([#3794])(https://github.com/tmux/tmux/issues/3794)) Some way to access
+  hyperlinks through commands.
+
 - ([#4483])(https://github.com/tmux/tmux/issues/4483)) Draw command prompt with
   `format_draw` so that styles (notably alignment) can work.
 
