@@ -145,8 +145,8 @@ items, to avoid any duplication of effort.
 
 ### Medium things
 
-- ([#4269](https://github.com/tmux/tmux/issues/4269)) Support for mode 2031
-  colour scheme notifications.
+- ([#4483])(https://github.com/tmux/tmux/issues/4483)) Draw command prompt with
+  `format_draw` so that styles (notably alignment) can work.
 
 - ([#3655](https://github.com/tmux/tmux/issues/3655)) Ability to change popup
   styles after it is open.
