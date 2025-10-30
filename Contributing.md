@@ -54,6 +54,9 @@ items, to avoid any duplication of effort.
 
 ### Small things
 
+- ([#3455](https://github.com/tmux/tmux/issues/3455) Show ;; more nicely in `list-keys`
+  accept it in the configuration parser.
+
 - ([#4357](https://github.com/tmux/tmux/issues/4357)) Make `?` or `h` display
   key bindings in choose modes.
 
@@ -145,7 +148,9 @@ items, to avoid any duplication of effort.
 
 ### Medium things
 
-- ([#4329])(https://github.com/tmux/tmux/issues/4329)) Support SIXEL in popups.
+- ([#4329])(https://github.com/tmux/tmux/issues/4329)) &
+  ([#4431](https://github.com/tmux/tmux/issues/4431)) Support SIXEL, bracket
+  paste, etc in popups.
 
 - ([#4381])(https://github.com/tmux/tmux/issues/4381)) Allow middle splits to be
   resized by `resize-pane`.
