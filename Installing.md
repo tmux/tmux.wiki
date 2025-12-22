@@ -19,6 +19,17 @@ openSUSE|`zypper install tmux`
 Some thirdparty binary packages are available: [AppImage](Installing#appimage-package) and
 [RPMs](Installing#red-hat-enterprise-linux--centos-rpms).
 
+### Prebuilt static binaries
+
+Prebuilt tmux binaries are available from the [tmux-builds](https://github.com/tmux/tmux-builds) repository.
+The binaries are built for common Linux and macOS platforms and do not require
+additional runtime dependencies.
+Refer to the repository for more details and installation instructions.
+
+
+
+
+
 ### From source tarball
 
 tmux requires two libraries to be available:
