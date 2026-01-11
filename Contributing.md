@@ -86,9 +86,6 @@ items, to avoid any duplication of effort.
   option like `monitor-activity` but that only fires when the pane has not seen
   any user input, not all types of activity.
 
-- ([#3159](https://github.com/tmux/tmux/issues/3159)) Key to centre cursor in
-  copy mode.
-
 - ([#3061](https://github.com/tmux/tmux/issues/3061)) Format modifier to
   specify server, session, window, pane option to allow user options with the
   same name.
@@ -105,12 +102,6 @@ items, to avoid any duplication of effort.
   instead the item text (or all items) should be regenerated. This would mean
   toggle items could be implemented by having the item toggle an option which
   caused a change in its text.
-
-- ([#2953](https://github.com/tmux/tmux/issues/2953)) Keep menus open on
-  resize.
-
-- ([#2840](https://github.com/tmux/tmux/issues/2840)) A way to toggle line
-  selection like `rectangle-toggle`.
 
 - ([#2766](https://github.com/tmux/tmux/issues/2766)) A flag to select-window
   to create the window, or to new-window to select.
@@ -144,9 +135,6 @@ items, to avoid any duplication of effort.
 - When queueing notifications for control mode, there is no need to queue
   session notifications for sessions other than the attached one. Similarly
   for some window notifications.
-
-- ([#3139](https://github.com/tmux/tmux/issues/3139)) An option to change
-  cursor style and colour when in copy mode (or any mode?).
 
 - In copy mode, refresh (r) will update the content but not move the scroll
   position, so the text appears to jump. It would be better to also move the
