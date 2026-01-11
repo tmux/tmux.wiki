@@ -39,11 +39,7 @@ items, to avoid any duplication of effort.
 
 - The getting started guide on the wiki need to be updated for 3.2 and later:
 
-  * popups
-
   * using marked panes with tree mode
-
-  * changes to the extended keys documentation
 
 - The advanced use guide is unfinished and also needs these added for 3.2 and
   later:
@@ -52,10 +48,27 @@ items, to avoid any duplication of effort.
 
   * terminal-features
 
+- The modifier keys document on the wiki is out of date and needs to be updated
+  for the new `extended-keys` behaviour.
+
+- The format document needs newer features added.
+
 ### Small things
 
-- ([#3455](https://github.com/tmux/tmux/issues/3455) Show ;; more nicely in `list-keys`
-  accept it in the configuration parser.
+- ([#4689])(https://github.com/tmux/tmux/issues/4689)) Add an emacs-style
+  `recentre-top-bottom`
+  (https://www.gnu.org/software/emacs/manual/html_node/emacs/Recentering.html)
+  command to copy mode.
+
+- ([#4705](https://github.com/tmux/tmux/issues/4705)) Apply changes to
+  `history-limit` to existing panes (unsure whether this should just increase
+  or also trim).
+
+- ([#4761])(https://github.com/tmux/tmux/issues/4761)) Add a flag to
+  `command-prompt` so that backspace on an empty prompt closes the prompt.
+
+- ([#4782](https://github.com/tmux/tmux/issues/4782)) Add `-F` to `kill-pane`
+  and `kill-window` to kill only panes or windows where a format returns true.
 
 - ([#4357](https://github.com/tmux/tmux/issues/4357)) Make `?` or `h` display
   key bindings in choose modes.
