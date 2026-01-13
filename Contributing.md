@@ -55,6 +55,10 @@ items, to avoid any duplication of effort.
 
 ### Small things
 
+- ([#4811](https://github.com/orgs/tmux/discussions/4811)) Add a `-O` flag to
+  `switch-client`, `list-window`, `list-sessions`, `list-panes` to sort, like
+  `choose-session -O`.
+
 - ([#4689](https://github.com/tmux/tmux/issues/4689)) Add an emacs-style
   `recentre-top-bottom`
   (https://www.gnu.org/software/emacs/manual/html_node/emacs/Recentering.html)
