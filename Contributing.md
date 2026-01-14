@@ -163,12 +163,6 @@ items, to avoid any duplication of effort.
 - ([#4483](https://github.com/tmux/tmux/issues/4483)) Draw command prompt with
   `format_draw` so that styles (notably alignment) can work.
 
-- ([#3655](https://github.com/tmux/tmux/issues/3655)) Ability to change popup
-  styles after it is open.
-
-- ([#3503](https://github.com/tmux/tmux/issues/3503)) Move panes or windows by
-  dragging with mouse.
-
 - (#[3342](https://github.com/tmux/tmux/issues/3242)) Ability to synchronize
   the scrolling of two panes in copy mode.
 
