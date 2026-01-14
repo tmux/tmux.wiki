@@ -68,9 +68,6 @@ items, to avoid any duplication of effort.
   `history-limit` to existing panes (unsure whether this should just increase
   or also trim).
 
-- ([#4761](https://github.com/tmux/tmux/issues/4761)) Add a flag to
-  `command-prompt` so that backspace on an empty prompt closes the prompt.
-
 - ([#4782](https://github.com/tmux/tmux/issues/4782)) Add `-F` to `kill-pane`
   and `kill-window` to kill only panes or windows where a format returns true.
 
