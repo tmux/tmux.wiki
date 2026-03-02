@@ -64,11 +64,11 @@ ISC license.
 
 ### Use of AI
 
-Code written by or with the assistance of AI is acceptable. However, the
+Code written by or with the assistance of AI can be acceptable. However, the
 question of ownership and copyright of AI-produced work is not yet well-defined
 in law.
 
-Given this, in order for code produced with AI to be acceptable, it must either
+Given this, in order for code produced with AI to be accepted, it must either
 be trivial enough to be not copyrightable (basic refactoring, one line bug
 fixes), or there must be a public statement available from the AI publisher
 showing they do not assert copyright over the work.
