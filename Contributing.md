@@ -16,19 +16,93 @@ form will be a patch file which is applied to OpenBSD CVS.
 
 ## Releases
 
-tmux currently sees a new release approximately every six months - the same
-schedule as OpenBSD, around May and October. This means that the GitHub
-releases contain roughly the same code as OpenBSD releases (but not necessarily
-exactly the same).
-
-The release process consists of a branch from which one or more release
-candidates are produced for testing, until the final release is published and
-the branch removed.
+tmux currently aims for a new release approximately once a year. This may
+follow the same schedule as OpenBSD, around May and October, but not always.
 
 ## Code contributions
 
-Here is a list of outstanding feature requests or notes for future development.
-They are sorted into three sections approximately by difficulty of
+Code contributions to tmux are welcome. They may be submitted either by email
+or by opening a PR on GitHub. Asking questions via email or GitHub issue, or
+opening draft PRs is OK.
+
+tmux is a volunteer project so please be patient if replies take time!
+
+### Code style
+
+tmux broadly follows the code style outlined in the OpenBSD
+[style(9)](https://man.openbsd.org/style) manual page. Notably:
+
+- Indentation is eight-column tabs.
+
+- Keep lines to less than 80 columns in length. Use helper functions and
+  temporary variables to help with this and improve readability.
+
+- Space before `(` on language builtins (`if`, `switch`) but not on functions.
+  Spaces around binary operators only before unary.
+
+- `{` goes on the same line; omit `{` and `}` around single-line statements.
+
+- Declarations go together at the head of the function. Avoid declarations in
+  blocks unless they materially improve readability.
+
+- Avoid C++-style comments.
+
+- Prefer no brackets on `sizeof` operator unless it is required.
+
+- Prefer OpenBSD-style secure string functions such as `strlcpy` over
+  `strncpy`; never use `strcpy`.
+
+### Licensing
+
+tmux is licensed under the ISC license. The license text appears at the top of
+each source file and is also
+[here](https://raw.githubusercontent.com/tmux/tmux/refs/heads/master/COPYING).
+
+By contributing code to tmux it is implicit that the author hold the copyright
+(if the code change is copyrightable) and agree to it being licensed under the
+ISC license.
+
+### Use of AI
+
+Code written by or with the assistance of AI is acceptable. However, the
+question of ownership and copyright of AI-produced work is not yet well-defined
+in law.
+
+Given this, in order for code produced with AI to be acceptable, it must either
+be trivial enough to be not copyrightable (basic refactoring, one line bug
+fixes), or there must be a public statement available from the AI publisher
+showing they do not assert copyright over the work.
+
+#### GitHub Copilot
+
+[This link](https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features#github-copilot) states:
+
+>The code, functions, and other output returned to you by GitHub Copilot are called "Suggestions." GitHub does not own Suggestions. You retain ownership of Your Code and you retain responsibility for Suggestions you include in Your Code.
+
+#### Anthropic Claude
+
+[https://www.anthropic.com/terms] section 4:
+
+>As between you and Anthropic, and to the extent permitted by applicable law, you retain any right, title, and interest that you have in the Inputs you submit. Subject to your compliance with our Terms, we assign to you all of our right, title, and interest—if any—in Outputs.
+
+And [https://www.anthropic.com/legal/commercial-terms] section B:
+
+>As between the parties and to the extent permitted by applicable law, Anthropic agrees that Customer (a) retains all rights to its Inputs, and (b) owns its Outputs. Anthropic disclaims any rights it receives to the Customer Content under these Terms. Subject to Customer’s compliance with these Terms, Anthropic hereby assigns to Customer its right, title and interest (if any) in and to Outputs.
+
+#### OpenAI ChatGPT
+
+[https://openai.com/en-GB/policies/row-terms-of-use/]:
+
+>Ownership of content. As between you and OpenAI, and to the extent permitted by applicable law, you (a) retain your ownership rights in Input and (b) own the Output. We hereby assign to you all our right, title, and interest, if any, in and to Output.
+
+And [https://openai.com/en-GB/policies/services-agreement/]:
+
+>As between Customer and OpenAI, to the extent permitted by applicable law, Customer: (a) retains all ownership rights in Input; and (b) owns all Output. OpenAI hereby assigns to Customer all OpenAI’s right, title, and interest, if any, in and to Output.
+
+## Todo list
+
+This is a list of outstanding feature requests, ideas and notes for future
+development. They are sorted into three sections approximately by complexity of
 implementation. If there is a GitHub issue then its number is shown in
 brackets.
 
