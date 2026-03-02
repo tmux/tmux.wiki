@@ -81,21 +81,21 @@ showing they do not assert copyright over the work.
 
 #### Anthropic Claude
 
-[https://www.anthropic.com/terms] section 4:
+<https://www.anthropic.com/terms> section 4:
 
 >As between you and Anthropic, and to the extent permitted by applicable law, you retain any right, title, and interest that you have in the Inputs you submit. Subject to your compliance with our Terms, we assign to you all of our right, title, and interest—if any—in Outputs.
 
-And [https://www.anthropic.com/legal/commercial-terms] section B:
+And <https://www.anthropic.com/legal/commercial-terms> section B:
 
 >As between the parties and to the extent permitted by applicable law, Anthropic agrees that Customer (a) retains all rights to its Inputs, and (b) owns its Outputs. Anthropic disclaims any rights it receives to the Customer Content under these Terms. Subject to Customer’s compliance with these Terms, Anthropic hereby assigns to Customer its right, title and interest (if any) in and to Outputs.
 
 #### OpenAI ChatGPT
 
-[https://openai.com/en-GB/policies/row-terms-of-use/]:
+<https://openai.com/en-GB/policies/row-terms-of-use/>:
 
 >Ownership of content. As between you and OpenAI, and to the extent permitted by applicable law, you (a) retain your ownership rights in Input and (b) own the Output. We hereby assign to you all our right, title, and interest, if any, in and to Output.
 
-And [https://openai.com/en-GB/policies/services-agreement/]:
+And <https://openai.com/en-GB/policies/services-agreement/>:
 
 >As between Customer and OpenAI, to the extent permitted by applicable law, Customer: (a) retains all ownership rights in Input; and (b) owns all Output. OpenAI hereby assigns to Customer all OpenAI’s right, title, and interest, if any, in and to Output.
 
