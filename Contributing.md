@@ -129,18 +129,10 @@ items, to avoid any duplication of effort.
 
 ### Small things
 
-- ([#4811](https://github.com/orgs/tmux/discussions/4811)) Add a `-O` flag to
-  `switch-client`, `list-window`, `list-sessions`, `list-panes` to sort, like
-  `choose-session -O`.
-
 - ([#4689](https://github.com/tmux/tmux/issues/4689)) Add an emacs-style
   `recentre-top-bottom`
   (https://www.gnu.org/software/emacs/manual/html_node/emacs/Recentering.html)
   command to copy mode.
-
-- ([#4705](https://github.com/tmux/tmux/issues/4705)) Apply changes to
-  `history-limit` to existing panes (unsure whether this should just increase
-  or also trim).
 
 - ([#4782](https://github.com/tmux/tmux/issues/4782)) Add `-F` to `kill-pane`
   and `kill-window` to kill only panes or windows where a format returns true.
@@ -150,9 +142,6 @@ items, to avoid any duplication of effort.
 
 - ([#4127](https://github.com/tmux/tmux/issues/4127)) Support requesting OSC 12
   from outside terminal like OSC 10 and 11.
-
-- ([#3488](https://github.com/tmux/tmux/issues/3488)) Allow entering and
-  scrolling in copy mode when read only.
 
 - ([#3466](https://github.com/tmux/tmux/issues/3466)) Accept ANSI colour and
   attribute sequences for styles where appropriate.
@@ -210,10 +199,6 @@ items, to avoid any duplication of effort.
 - When queueing notifications for control mode, there is no need to queue
   session notifications for sessions other than the attached one. Similarly
   for some window notifications.
-
-- In copy mode, refresh (r) will update the content but not move the scroll
-  position, so the text appears to jump. It would be better to also move the
-  position so there was no apparent movement.
 
 - A toggle in copy mode to automatically refresh, either when new output is
   added - with some sort of time limit, say at most once a second - or if that
@@ -400,6 +385,3 @@ items, to avoid any duplication of effort.
 
 - ([#2449](https://github.com/tmux/tmux/issues/2449)) Link panes into multiple
   windows.
-
-- ([#44](https://github.com/tmux/tmux/issues/44)) &
-  ([#1613](https://github.com/tmux/tmux/issues/1613)) Support for SIXEL.
