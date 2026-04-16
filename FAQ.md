@@ -214,7 +214,7 @@ socket.
 
 Any user with access to a tmux socket should be considered *fully trusted* and
 it should be assumed that they can fully control the tmux server, even if they
-are restricted with the `server-access` command. The read-only flag is for
+are restricted with the `server-access` command. The read-only flag is a
 convenience to prevent accidental changes by trusted users, not a security
 mechanism.
 
