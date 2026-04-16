@@ -205,6 +205,23 @@ The `U8` capability forces tmux to use ACS instead of UTF-8 line drawing:
 set -as terminal-overrides ",*:U8=0"
 ~~~~
 
+### I gave my worst enemy access to my tmux socket and they made the server crash! This is a security problem!
+
+tmux relies on file system permissions to restrict access to its socket. By
+default these are intentionally restrictive and must be manually changed. It
+does not provide any security boundary between users who can access the same
+socket.
+
+Any user with access to a tmux socket should be considered *fully trusted* and
+it should be assumed that they can fully control the tmux server, even if they
+are restricted with the `server-access` command. The read-only flag is for
+convenience to prevent accidental changes by trusted users, not a security
+mechanism.
+
+Saying that, it is definitely not *nice* if a user with access to the socket
+can cause tmux to crash or bypass the read-only flag. Bug reports for these
+cases are welcome, but they are not security issues.
+
 ### I want to use the mouse to select panes but the terminal to copy! How?
 
 Terminals do not offer fine-grained mouse support - tmux can either turn on the
@@ -347,7 +364,7 @@ the italics escape sequence incorrectly.
 As of tmux 2.1, if `default-terminal` is set to `screen` or matches `screen-*`,
 tmux will behave like screen and italics will be disabled.
 
-To enable italics, make sure you are using the tmux terminal description:
+To enable italics, make sure the tmux terminal description is in use:
 
 ~~~~
 set -g default-terminal "tmux"
