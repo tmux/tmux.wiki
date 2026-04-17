@@ -128,6 +128,15 @@ items, to avoid any duplication of effort.
 
 ### Small things
 
+- ([#4917](https://github.com/tmux/tmux/issues/4917)) Support GIDs for
+  `server-access` as well.
+
+- ([#4947](https://github.com/tmux/tmux/issues/4947)) Colour options for tree
+  mode.
+
+- ([#5009](https://github.com/tmux/tmux/issues/5009)) Add a flag to format a
+  time relative to current time.
+
 - ([#4689](https://github.com/tmux/tmux/issues/4689)) Add an emacs-style
   `recentre-top-bottom`
   (https://www.gnu.org/software/emacs/manual/html_node/emacs/Recentering.html)
@@ -204,6 +213,16 @@ items, to avoid any duplication of effort.
   is tricky, just once a second.
 
 ### Medium things
+
+- ([#4961](https://github.com/tmux/tmux/issues/4961)) Look into implementing
+  some of the more complex vim key bindings in copy mode.
+
+- ([#4932](https://github.com/tmux/tmux/issues/4931)) Look into support for the
+  extensions of OSC 133, notably the click regions.
+
+- ([#5003](https://github.com/tmux/tmux/issues/5003)) Detect URLs rather than
+  relying only on OSC 8. There are probably also other things that would be
+  useful for working with URLs.
 
 - ([#4329](https://github.com/tmux/tmux/issues/4329)) &
   ([#4431](https://github.com/tmux/tmux/issues/4431)) Support SIXEL, bracket
