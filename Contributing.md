@@ -128,6 +128,9 @@ items, to avoid any duplication of effort.
 
 ### Small things
 
+- ([#4915](https://github.com/tmux/tmux/issues/4915)) Expand colours like
+  styles in options.
+
 - ([#4917](https://github.com/tmux/tmux/issues/4917)) Support GIDs for
   `server-access` as well.
 
@@ -214,6 +217,13 @@ items, to avoid any duplication of effort.
 
 ### Medium things
 
+- ([#4848](https://github.com/tmux/tmux/issues/4838)) Relative line numbers in
+  copy mode.
+
+- ([#4987](https://github.com/tmux/tmux/issues/4897)) Support
+  `menu-border-lines none` in the same way as popups - actually remove the
+  lines.
+
 - ([#4961](https://github.com/tmux/tmux/issues/4961)) Look into implementing
   some of the more complex vim key bindings in copy mode.
 
@@ -257,6 +267,9 @@ items, to avoid any duplication of effort.
 
 - ([#3036](https://github.com/tmux/tmux/issues/3036)) Could choose mode show
   multiple columns?
+
+- ([#4814](https://github.com/tmux/tmux/issues/4814)) Reflow some or all of
+  history on demand rather than the entire history every time.
 
 - ([#2484](https://github.com/tmux/tmux/issues/2797)) Highlight incoming text.
 
