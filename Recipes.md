@@ -83,9 +83,9 @@ bind C {
 
 ### C-DoubleClick to open *emacs(1)*
 
-C-DoubleClick on a word to open *emacs(1)* in a popup (handles `file:line`).
+*Requires tmux 3.2 or later.*
 
-Requires tmux 3.2 or later.
+C-DoubleClick on a word to open *emacs(1)* in a popup (handles `file:line`).
 
 ```tmux
 set -g word-separators ""
