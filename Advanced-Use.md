@@ -400,6 +400,7 @@ Status|The status line window list
 StatusLeft|The left part of the status line
 StatusRight|The right part of the status line
 StatusDefault|Any other part of the status line
+ControlN|One of 10 (N is 0 - 9) user specified format ranges
 
 Commands bound to a mouse key binding can use `-t` with the mouse target (`=`
 or `{mouse}`) to tell tmux they want to use the pane or window where the mouse
