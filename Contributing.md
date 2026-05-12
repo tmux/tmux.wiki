@@ -148,6 +148,10 @@ items, to avoid any duplication of effort.
 - ([#4782](https://github.com/tmux/tmux/issues/4782)) Add `-F` to `kill-pane`
   and `kill-window` to kill only panes or windows where a format returns true.
 
+- ([#4784])(https://github.com/tmux/tmux/issues/4784)) Add argument
+  interpolation for `run-shell` (also perhaps see
+  ([#4802](https://github.com/tmux/tmux/pull/4802)).
+
 - ([#4357](https://github.com/tmux/tmux/issues/4357)) Make `?` or `h` display
   key bindings in choose modes.
 
@@ -217,8 +221,7 @@ items, to avoid any duplication of effort.
 
 ### Medium things
 
-- ([#4848](https://github.com/tmux/tmux/issues/4838)) Relative line numbers in
-  copy mode.
+- ([#4910](https://github.com/tmux/tmux/issues/4910)) Vertical status line.
 
 - ([#4987](https://github.com/tmux/tmux/issues/4897)) Support
   `menu-border-lines none` in the same way as popups - actually remove the
