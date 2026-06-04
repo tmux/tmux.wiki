@@ -5,7 +5,7 @@ mouse in tmux synchronized with the system clipboard. The tools offered to tmux
 by terminals to do this are quite blunt and not consistently supported. This
 document gives an overview of how things work and some configuration examples.
 
-There are two posible methods:
+There are two possible methods:
 
 * OSC 52 and the `set-clipboard` option.
 
@@ -90,7 +90,7 @@ If `Ms` is shown like this, it does not need to be added. If it shows
 `terminal-features`. Check what `TERM` is outside tmux:
 
 ~~~~
-$ echo TERM
+$ echo $TERM
 rxvt-unicode-256color
 ~~~~
 
@@ -186,7 +186,7 @@ of text that can be copied, so text may be truncated.
 
 #### Terminal support - iTerm2
 
-iTerm2 supports OSC 52 but it has be enabled from the preferences with this
+iTerm2 supports OSC 52 but it has to be enabled from the preferences with this
 option:
 
 <img src="images/iterm2_clipboard.png" align="center" width=378 height=201>

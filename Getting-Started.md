@@ -5,7 +5,7 @@
 tmux is a program which runs in a terminal and allows multiple other terminal
 programs to be run inside it. Each program inside tmux gets its own terminal
 managed by tmux, which can be accessed from the single terminal where tmux is
-running - this called multiplexing and tmux is a terminal multiplexer.
+running - this is called multiplexing and tmux is a terminal multiplexer.
 
 tmux - and any programs running inside it - may be detached from the terminal
 where it is running (the outside terminal) and later reattached to the same or
@@ -32,8 +32,8 @@ The main uses of tmux are to:
 For example:
 
 * A user connects to a remote server using *ssh(1)* from an *xterm(1)* on their
-  work computer and run several programs. perhaps an editor, a compiler and a
-  few shells.
+  work computer and runs several programs: an editor, a compiler and a few
+  shells.
 
 * They work with these programs interactively, perhaps start compiling, then
   close the *xterm(1)* with tmux and go home for the day.
@@ -1002,7 +1002,7 @@ clear-selection|C-g|Escape|Clear selection
 copy-pipe|||Copy and pipe to the command in the first argument
 copy-selection-and-cancel|M-w|Enter|Copy the selection and exit copy mode
 cursor-down|Down|j|Move the cursor down
-cursor-left|Left|h|Move the cursot left
+cursor-left|Left|h|Move the cursor left
 cursor-right|Right|l|Move the cursor right
 cursor-up|Up|k|Move the cursor up
 end-of-line|C-e|$|Move the cursor to the end of the line
@@ -1152,7 +1152,7 @@ line options such as `status-left`. Embedded shell commands are enclosed in
    set -g status-left '#(while :; do uptime; sleep 1; done)'
    ~~~~
 
-Note that is it not usually necessary to use an embedded command for the date
+Note that it is not usually necessary to use an embedded command for the date
 and time since tmux will expand the date formats like `%H` and `%S` itself in
 the status line options. If a command like *date(1)* is used, any `%`s must be
 doubled as `%%`.
@@ -1242,11 +1242,11 @@ Option|Type|Description
 `mouse`|session|If the mouse is enabled
 `pane-border-status`|window|Whether a status line appears in every pane border: `top` or `bottom`
 `prefix`|session|The prefix key, the default is `C-b`
-`remain-on-exit`|window|Whether panes are automatically killed when the program running in the exits
+`remain-on-exit`|window|Whether panes are automatically killed when the program running in them exits
 `renumber-windows`|session|If `on`, windows are automatically renumbered to close any gaps in the window list
 `set-clipboard`|server|Whether tmux should attempt to set the external *X(7)* clipboard when text is copied and if the outside terminal supports it
 `set-titles`|session|If `on`, tmux will set the title of the outside terminal
-`status`|session|Whether the status line if visible
+`status`|session|Whether the status line is visible
 `status-keys`|session|Whether *emacs(1)* or *vi(1)* key bindings are used at the command prompt
 `status-interval`|session|The maximum time in seconds before the status line is redrawn
 `status-position`|session|The position of the status line: `top` or `bottom`
