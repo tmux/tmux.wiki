@@ -138,6 +138,9 @@ items, to avoid any duplication of effort.
 
 ### Small things
 
+- ([#5116](https://github.com/tmux/tmux/issues/5116)) Keep cursor fixed
+  relative to text in copy mode when using vi keys (not sure about emacs?).
+
 - ([#4915](https://github.com/tmux/tmux/issues/4915)) Expand colours like
   styles in options.
 
