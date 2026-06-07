@@ -391,6 +391,9 @@ items, to avoid any duplication of effort.
 - ([#4236](https://github.com/tmux/tmux/issues/4236)) Option to turn off pane
   borders entirely.
 
+- ([#5136](https://github.com/tmux/tmux/issues/5136)) Support for notifications
+  (in tmux itself and to pass through - a bit like the progress bar).
+
 - Extend `wait-for` to wait for any hook, for example `wait-for -H
   pane-closed`.
 
