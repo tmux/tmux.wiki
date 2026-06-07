@@ -232,10 +232,6 @@ items, to avoid any duplication of effort.
   added - with some sort of time limit, say at most once a second - or if that
   is tricky, just once a second.
 
-- An arg to new-pane to block and return the return code of the process when it
-  exits.  And/or a new command like `wait-for` to wait for a pane and get the 
-  return code.  Or 'wait-for -H pane-closed { run whatever ... }'.
-
 ### Medium things
 
 - ([#4910](https://github.com/tmux/tmux/issues/4910)) Vertical status line.
@@ -395,7 +391,11 @@ items, to avoid any duplication of effort.
 - ([#4236](https://github.com/tmux/tmux/issues/4236)) Option to turn off pane
   borders entirely.
 
-- Make things like choose-tree use a floating pane by default
+- Extend `wait-for` to wait for any hook, for example `wait-for -H
+  pane-closed`.
+
+- An flag to new-pane to block and exit with the return code of the process in
+  a pane.
 
 ### Large things
 
@@ -438,5 +438,3 @@ items, to avoid any duplication of effort.
 
 - ([#2449](https://github.com/tmux/tmux/issues/2449)) Link panes into multiple
   windows.
-
-- 
