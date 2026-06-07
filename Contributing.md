@@ -144,29 +144,8 @@ items, to avoid any duplication of effort.
 - ([#4915](https://github.com/tmux/tmux/issues/4915)) Expand colours like
   styles in options.
 
-- ([#4917](https://github.com/tmux/tmux/issues/4917)) Support GIDs for
-  `server-access` as well.
-
-- ([#4947](https://github.com/tmux/tmux/issues/4947)) Colour options for tree
-  mode.
-
-- ([#5009](https://github.com/tmux/tmux/issues/5009)) Add a flag to format a
-  time relative to current time.
-
-- ([#4689](https://github.com/tmux/tmux/issues/4689)) Add an emacs-style
-  `recentre-top-bottom`
-  (https://www.gnu.org/software/emacs/manual/html_node/emacs/Recentering.html)
-  command to copy mode.
-
 - ([#4782](https://github.com/tmux/tmux/issues/4782)) Add `-F` to `kill-pane`
   and `kill-window` to kill only panes or windows where a format returns true.
-
-- ([#4784])(https://github.com/tmux/tmux/issues/4784)) Add argument
-  interpolation for `run-shell` (also perhaps see
-  ([#4802](https://github.com/tmux/tmux/pull/4802)).
-
-- ([#4357](https://github.com/tmux/tmux/issues/4357)) Make `?` or `h` display
-  key bindings in choose modes.
 
 - ([#4127](https://github.com/tmux/tmux/issues/4127)) Support requesting OSC 12
   from outside terminal like OSC 10 and 11.
@@ -186,9 +165,6 @@ items, to avoid any duplication of effort.
   formats. Should this be done by default or require a prefix (maybe a leading
   `+` or just look for `#{`)?
 
-- ([#3074](https://github.com/tmux/tmux/issues/3074)) Option to set the text
-  shown with display-panes in the top right of the pane.
-
 - It would be nice if a menu item could be prefixed by a + (like - for
   disabled) and this mean the menu should not be closed when it is selected,
   instead the item text (or all items) should be regenerated. This would mean
@@ -200,10 +176,6 @@ items, to avoid any duplication of effort.
 
 - ([#2601](https://github.com/tmux/tmux/issues/2601)) A way to handle duplicate
   window targets (choose MRU?). Note sure if should be default or optional.
-
-- ([#2346](https://github.com/tmux/tmux/issues/2346)) Add a flag to
-  kill-session to kill a session group, and perhaps rename-session to rename
-  one.
 
 - ([#2671](https://github.com/tmux/tmux/issues/2671)) Add a `window-size
   manual-or-smallest` which uses manual size only if there are no smaller
@@ -243,7 +215,7 @@ items, to avoid any duplication of effort.
 - ([#4961](https://github.com/tmux/tmux/issues/4961)) Look into implementing
   some of the more complex vim key bindings in copy mode.
 
-- ([#4932](https://github.com/tmux/tmux/issues/4931)) Look into support for the
+- ([#4931](https://github.com/tmux/tmux/issues/4931)) Look into support for the
   extensions of OSC 133, notably the click regions.
 
 - ([#5003](https://github.com/tmux/tmux/issues/5003)) Detect URLs rather than
