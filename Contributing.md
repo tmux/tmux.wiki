@@ -188,8 +188,6 @@ items, to avoid any duplication of effort.
 
 - A command in copy mode to toggle the selection.
 
-- It would be nice to have some more preset layouts.
-
 - In emacs cursor movement cancels incremental search, tmux should work the
   same way.
 
@@ -222,18 +220,8 @@ items, to avoid any duplication of effort.
   relying only on OSC 8. There are probably also other things that would be
   useful for working with URLs.
 
-- ([#4329](https://github.com/tmux/tmux/issues/4329)) &
-  ([#4431](https://github.com/tmux/tmux/issues/4431)) Support SIXEL, bracket
-  paste, etc in popups.
-
 - ([#4381](https://github.com/tmux/tmux/issues/4381)) Allow middle splits to be
   resized by `resize-pane`.
-
-- ([#3794](https://github.com/tmux/tmux/issues/3794)) Some way to access
-  hyperlinks through commands.
-
-- ([#4483](https://github.com/tmux/tmux/issues/4483)) Draw command prompt with
-  `format_draw` so that styles (notably alignment) can work.
 
 - (#[3342](https://github.com/tmux/tmux/issues/3242)) Ability to synchronize
   the scrolling of two panes in copy mode.
@@ -253,16 +241,8 @@ items, to avoid any duplication of effort.
     allows any option to be any type, and set-option did the validation. Also
     if array indexes could be strings.
 
-- ([#3036](https://github.com/tmux/tmux/issues/3036)) Could choose mode show
-  multiple columns?
-
 - ([#4814](https://github.com/tmux/tmux/issues/4814)) Reflow some or all of
   history on demand rather than the entire history every time.
-
-- ([#2484](https://github.com/tmux/tmux/issues/2797)) Highlight incoming text.
-
-- Allow focus to be put back to pane while leaving popup open, and back to
-  popup later. Problem: what if a pane is completely obscured by popup?
 
 - A key table timeout and a key binding fired when timeout happens with the
   previous key in a format or something, would allow binding C-b 1 0 to window
