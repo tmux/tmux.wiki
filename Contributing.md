@@ -38,7 +38,7 @@ tmux broadly follows the code style outlined in the OpenBSD
   temporary variables to help with this and improve readability.
 
 - Space before `(` on language builtins (`if`, `switch`) but not on functions.
-  Spaces around binary operators only before unary.
+  Spaces around binary operators, not unary.
 
 - `{` goes on the same line; omit `{` and `}` around single-line statements.
 
