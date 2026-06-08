@@ -264,8 +264,6 @@ items, to avoid any duplication of effort.
   choice to stdout. Options are 1) to add flags to do it (like display-message
   -p) or 2) permit display-message -p to work when used as the choice command.
 
-- Per line grid time tracking and use of it in copy mode and elsewhere?
-
 - ([#2354](https://github.com/tmux/tmux/issues/2354)) Copy mode styles for the
   word and line.
 
@@ -296,13 +294,6 @@ items, to avoid any duplication of effort.
 
 - Support DECSLRM margins within tmux itself.
 
-- Should remember the last layout before select-layout was used and
-  select-layout without an argument should include it, so C-Space could cycle
-  through it with the preset layouts. Also a separate flag or layout name to
-  restore it directly. Or how about a layout history and a way to move back? A menu?
-
-- Should last pane be a stack like windows?
-
 - wait-for could do more, for example being able to wait for a pane to exit or
   close (could use the existing notify code in some way). Also a flag for a
   timeout or to stop waiting on a signal.
@@ -316,8 +307,6 @@ items, to avoid any duplication of effort.
   up with tagging. Maybe keys to break/join/move without leaving tree mode?
   Also dragging would be nice.
 
-- Make the command prompt able to take up multiple lines.
-
 - ([#918](https://github.com/tmux/tmux/issues/918)) A way to specify how panes
   are merged when one is killed. Could be an option to kill-pane.
 
@@ -326,11 +315,6 @@ items, to avoid any duplication of effort.
 - It would be nice to be able to remember the position in copy mode and go back
   to the same place when entering it again. How would this work if the pane
   scrolls? What about entering with the mouse?
-
-- It would be nice to have commands to build a paste buffer in copy mode by
-  doing multiple copies. It would need to display the work in progress
-  somewhere (bottom left?) and have a command to add a chunk of text and a
-  command to remove the last chunk and a command to clear.
 
 - ([#1868](https://github.com/tmux/tmux/issues/1868)) Vertical-only zoom.
 
