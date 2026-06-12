@@ -216,13 +216,13 @@ items, to avoid any duplication of effort.
 - ([#4381](https://github.com/tmux/tmux/issues/4381)) Allow middle splits to be
   resized by `resize-pane`.
 
-- (#[3342](https://github.com/tmux/tmux/issues/3242)) Ability to synchronize
+- ([#3342](https://github.com/tmux/tmux/issues/3242)) Ability to synchronize
   the scrolling of two panes in copy mode.
 
-- (#[3258](https://github.com/tmux/tmux/issues/3258)) Server-wide list of last
+- ([#3258](https://github.com/tmux/tmux/issues/3258)) Server-wide list of last
   used panes (and windows?) and mode to choose.
 
-- (#[3166](https://github.com/tmux/tmux/issues/3166)) A way to number matches
+- ([#3166](https://github.com/tmux/tmux/issues/3166)) A way to number matches
   in copy mode to easily select them, and default keys to number useful stuff.
 
 - More use of commands as their own objects:
