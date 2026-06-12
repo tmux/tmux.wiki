@@ -353,8 +353,8 @@ items, to avoid any duplication of effort.
 
   - command-alias is replaced with something else where the name and commands
     are given separately so the commands can be parsed up front (more like a
-    function). An equivalent to the shell's argument accessor stuff like \$1 and
-    "\$@" would need to be expanded at execution time.
+    function). An equivalent to the shell's argument accessor stuff like &#36;1 and
+    "&#36;@" would need to be expanded at execution time.
 
   - I think some way to do execution type parsing would need to remain, an
     equivalent of eval - maybe run -C stays like this.
