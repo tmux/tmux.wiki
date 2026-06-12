@@ -144,9 +144,6 @@ items, to avoid any duplication of effort.
 - ([#4915](https://github.com/tmux/tmux/issues/4915)) Expand colours like
   styles in options.
 
-- ([#4782](https://github.com/tmux/tmux/issues/4782)) Add `-F` to `kill-pane`
-  and `kill-window` to kill only panes or windows where a format returns true.
-
 - ([#4127](https://github.com/tmux/tmux/issues/4127)) Support requesting OSC 12
   from outside terminal like OSC 10 and 11.
 
@@ -197,10 +194,6 @@ items, to avoid any duplication of effort.
 - When queueing notifications for control mode, there is no need to queue
   session notifications for sessions other than the attached one. Similarly
   for some window notifications.
-
-- A toggle in copy mode to automatically refresh, either when new output is
-  added - with some sort of time limit, say at most once a second - or if that
-  is tricky, just once a second.
 
 ### Medium things
 
