@@ -6,8 +6,8 @@ tmux is a terminal multiplexer. It lets you switch easily between several
 programs in one terminal, detach them (they keep running in the background) and
 reattach them to a different terminal.
 
-**Download [tmux 3.6a here](https://github.com/tmux/tmux/releases/download/3.6a/tmux-3.6a.tar.gz)**
-([changes in this version](https://raw.githubusercontent.com/tmux/tmux/3.6a/CHANGES)).
+**Download [tmux 3.6b here](https://github.com/tmux/tmux/releases/download/3.6b/tmux-3.6b.tar.gz)**
+([changes in this version](https://raw.githubusercontent.com/tmux/tmux/3.6b/CHANGES)).
 
 See:
 
@@ -19,10 +19,16 @@ See:
 
 * and the [README](https://github.com/tmux/tmux/blob/master/.github/README.md).
 
-For support:
+For help and support:
 
 * the [FAQ](FAQ);
 
 * the [tmux-users@googlegroups.com mailing list](mailto:tmux-users@googlegroups.com).
 
-Some notes on tmux development and ideas for contributions are [here](Contributing).
+Report bugs by [opening an issue](https://github.com/tmux/tmux/issues). Notes
+on tmux development and ideas for contributions are [here](Contributing).
+
+tmux merchandise 👕 is available [from Commit
+Goods](https://commitgoods.com/collections/tmux) - purchases help support the
+tmux project. Or you can [donate to tmux through
+GitHub](https://github.com/sponsors/tmux).
