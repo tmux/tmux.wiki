@@ -191,9 +191,6 @@ items, to avoid any duplication of effort.
 
 - A command in copy mode to toggle the selection.
 
-- In emacs cursor movement cancels incremental search, tmux should work the
-  same way.
-
 - ([#2205](https://github.com/tmux/tmux/issues/2205)) In copy mode, should add
   incremental search with regex (new commands).
 
