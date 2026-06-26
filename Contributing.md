@@ -281,13 +281,6 @@ items, to avoid any duplication of effort.
   draw a line at the bottom (already have code for this) and prevent the cursor
   moving below it.
 
-- Completion at the command prompt could be more clever: it could recognise
-  commands and have some way to describe their arguments so for example only
-  complete options for set-option and layouts for select-layout; it could
-  complete -t with a space after it as well as without; it could complete
-  special targets like {left}; it could complete panes as well as windows.
-  Probably lots more things.
-
 - Support DECSLRM margins within tmux itself.
 
 - wait-for could do more, for example being able to wait for a pane to exit or
