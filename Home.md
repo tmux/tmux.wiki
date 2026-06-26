@@ -6,8 +6,8 @@ tmux is a terminal multiplexer. It lets you switch easily between several
 programs in one terminal, detach them (they keep running in the background) and
 reattach them to a different terminal.
 
-**Download [tmux 3.6b here](https://github.com/tmux/tmux/releases/download/3.6b/tmux-3.6b.tar.gz)**
-([changes in this version](https://raw.githubusercontent.com/tmux/tmux/3.6b/CHANGES)).
+**Download [tmux 3.7 here](https://github.com/tmux/tmux/releases/download/3.7/tmux-3.7.tar.gz)**
+([changes in this version](https://raw.githubusercontent.com/tmux/tmux/3.7/CHANGES)).
 
 See:
 
