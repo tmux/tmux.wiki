@@ -73,6 +73,24 @@ bind w run 'tmux choose-tree -Nwf"##{==:##{session_name},#{session_name}}"'
 This opens a new pane with the history of the active pane - useful to copy
 multiple items from the history to the shell prompt.
 
+For tmux 3.8 or later:
+
+```tmux
+newp -E; copy-mode -ks '{last}'
+```
+
+For tmux 3.7:
+
+```tmux
+bind C {
+	splitw -Ef -l30%
+	set-hook -p pane-mode-changed 'if -F "#{!=:#{pane_mode},copy-mode}" "kill-pane"'
+	copy-mode -s'{last}'
+}
+```
+
+For earlier versions:
+
 ```tmux
 bind C {
 	splitw -f -l30% ''
