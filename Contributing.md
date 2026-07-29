@@ -134,14 +134,6 @@ items, to avoid any duplication of effort.
 - ([#4127](https://github.com/tmux/tmux/issues/4127)) Support requesting OSC 12
   from outside terminal like OSC 10 and 11.
 
-- ([#2854](https://github.com/tmux/tmux/issues/2854)) Add a `monitor-input`
-  option like `monitor-activity` but that only fires when the pane has not seen
-  any user input, not all types of activity.
-
-- ([#3061](https://github.com/tmux/tmux/issues/3061)) Format modifier to
-  specify server, session, window, pane option to allow user options with the
-  same name.
-
 - ([#3047](https://github.com/tmux/tmux/issues/3047)) Expand targets as
   formats. Should this be done by default or require a prefix (maybe a leading
   `+` or just look for `#{`)?
@@ -158,8 +150,6 @@ items, to avoid any duplication of effort.
 
 ### Medium things
 
-- ([#4910](https://github.com/tmux/tmux/issues/4910)) Vertical status line.
-
 - ([#4987](https://github.com/tmux/tmux/issues/4897)) Support
   `menu-border-lines none` in the same way as popups - actually remove the
   lines.
@@ -170,10 +160,6 @@ items, to avoid any duplication of effort.
 - ([#4931](https://github.com/tmux/tmux/issues/4931)) Look into support for the
   extensions of OSC 133, notably the click regions.
 
-- ([#5003](https://github.com/tmux/tmux/issues/5003)) Detect URLs rather than
-  relying only on OSC 8. There are probably also other things that would be
-  useful for working with URLs.
-
 - ([#4381](https://github.com/tmux/tmux/issues/4381)) Allow middle splits to be
   resized by `resize-pane`.
 
@@ -183,19 +169,9 @@ items, to avoid any duplication of effort.
 - ([#3166](https://github.com/tmux/tmux/issues/3166)) A way to number matches
   in copy mode to easily select them, and default keys to number useful stuff.
 
-- ([#4814](https://github.com/tmux/tmux/issues/4814)) Reflow some or all of
-  history on demand rather than the entire history every time.
-
 - A key table timeout and a key binding fired when timeout happens with the
   previous key in a format or something, would allow binding C-b 1 0 to window
   10 while keeping C-b 1 for window 1.
-
-- ([#2537](https://github.com/tmux/tmux/issues/2537)) Copy mode should try to
-  let the terminal wrap naturally if possible when redrawing so that terminal
-  line copy works better. This could only happen when the terminal is the same
-  width as it was when copy mode was entered. Redrawing a region would be
-  difficult - have to redraw lines before in case it wraps? Maybe writing the
-  copy mode screen could use grid_reader?
 
 - ([#2495](https://github.com/tmux/tmux/issues/2495)) Per-session window
   options.
@@ -205,9 +181,7 @@ items, to avoid any duplication of effort.
   command-prompt, confirm-before and possibly choose-tree and similar to print
   choice to stdout. Options are 1) to add flags to do it (like display-message
   -p) or 2) permit display-message -p to work when used as the choice command.
-
-- ([#2354](https://github.com/tmux/tmux/issues/2354)) Copy mode styles for the
-  word and line.
+  Perhaps they need a blocking flag.
 
 - ([#1784](https://github.com/tmux/tmux/issues/1784)) A way to disable line
   wrap but preserve any trimmed content (so it can be viewed if the pane is
@@ -221,13 +195,9 @@ items, to avoid any duplication of effort.
 - ([#918](https://github.com/tmux/tmux/issues/918)) A way to specify how panes
   are merged when one is killed. Could be an option to kill-pane.
 
-- ([#1868](https://github.com/tmux/tmux/issues/1868)) Vertical-only zoom.
-
 - ([#1774](https://github.com/tmux/tmux/issues/1774)) Resizing panes should
   move to the parent cell and resize it if this would allow the pane to
   become closer to what is requested.
-
-- ([#3753](https://github.com/tmux/tmux/issues/3753)) Improve SIXEL placeholders.
 
 - ([#4236](https://github.com/tmux/tmux/issues/4236)) Option to turn off pane
   borders entirely.
@@ -237,7 +207,12 @@ items, to avoid any duplication of effort.
 
 ### Large things
 
-- ([#1269](https://github.com/tmux/tmux/issues/1269)) Store grids in
-  blocks. Can be used to reflow on demand. Would be nice to revisit how
-  history-limit works - would it be better as a global limit rather than per
-  pane?
+- ([#5003](https://github.com/tmux/tmux/issues/5003)) Detect URLs rather than
+  relying only on OSC 8. There are probably also other things that would be
+  useful for working with URLs.
+
+- ([#4910](https://github.com/tmux/tmux/issues/4910)) Vertical status line.
+
+- ([#1269](https://github.com/tmux/tmux/issues/1269)) &
+  ([#4814](https://github.com/tmux/tmux/issues/4814)) Store grids in blocks.
+  Can be used to reflow on demand.
