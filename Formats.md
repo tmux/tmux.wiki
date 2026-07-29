@@ -718,7 +718,7 @@ Format|Description|Version
 `#{!:format}`|Boolean NOT|3.6
 `#{!!:format}`|Convert to `1` or `0`|3.6
 
-#### Matching & Searching
+#### Matching and searching
 
 Format|Description|Version
 ---|---|---
