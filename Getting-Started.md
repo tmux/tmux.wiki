@@ -496,8 +496,6 @@ Floating panes can be moved with the mouse by dragging on the top of left
 border, or resized on the bottom or right border. There are also key bindings
 starting with `C-b g`:
 
-<img src="images/tmux_floating_pane_menu.png" align="right" width=368 height=235>
-
 * `C-b g 0` makes the pane take up the full window.
 
 * `C-b g 1`, `2`, `3` or `4` moves the pane to the top-left, top-right,
@@ -505,6 +503,8 @@ starting with `C-b g`:
 
 * `C-b g Up`, `Down`, `Left` or `Right` moves the pane to the centre of the
   top, bottom, left or right.
+
+<img src="images/tmux_floating_pane_menu.png" align="right" width=368 height=235>
 
 * `C-b g ,` opens a menu allowing the pane to be moved.
 
