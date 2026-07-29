@@ -620,6 +620,22 @@ Key|Function
 
 Tree mode is activated with the `choose-tree` command.
 
+### Switching quickly
+
+<img src="images/tmux_switch_mode.png" align="right" width=376 height=243>
+
+`C-b Tab` opens switch mode for windows (as of tmux 3.8). It shows the
+available windows in a compact list and filters them as characters are typed.
+The selected window may be changed with the cursor keys and chosen with
+`Enter`.
+
+The matching is fuzzy - every character in a term must match in order, but they
+need not be next to each other. If multiple terms are given separated by
+spaces, they must all match. Case is ignored unless the search contains
+uppercase letters.
+
+`C-b S-Tab` opens switch mode for sessions instead.
+
 #### Detaching other clients
 
 <img src="images/tmux_choose_client.png" align="right" width=376 height=243>
