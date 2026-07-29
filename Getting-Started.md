@@ -162,6 +162,7 @@ Client|Attaches a tmux session from an outside terminal such as *xterm(1)*
 Session|Groups one or more windows together
 Window|Groups one or more panes together, linked to one or more sessions
 Pane|Contains a terminal and running program, appears in one window
+Floating pane|A pane which floats above other panes
 Active pane|The pane in the current window where typing is sent; one per window
 Current window|The window in the attached session where typing is sent; one per session
 Last window|The previous current window
@@ -482,6 +483,33 @@ using the same key bindings, until the pane becomes too small.
 A command to be run in the new pane may be given to `split-window` in the same
 way as `new-session` and `new-window`.
 
+#### Floating panes
+
+A floating pane is created wth `C-b *`. Floating panes float above the other
+panes in the window ("tiled panes").
+
+<img src="images/tmux_floating_panes.png" align="right" width=368 height=235>
+
+`C-b @` will change a tiled pane to a floating pane and the other way round.
+
+Floating panes can be moved with the mouse by dragging on the top of left
+border, or resized on the bottom or right border. There are also key bindings
+starting with `C-b g`:
+
+<img src="images/tmux_floating_panes_menu.png" align="right" width=368 height=235>
+
+* `C-b g 0` makes the pane take up the full window.
+
+* `C-b g 1`, `2`, `3` or `4` moves the pane to the top-left, top-right,
+  bottom-left or bottom-right.
+
+* `C-b g Up`, `Down`, `Left` or `Right` moves the pane to the centre of the
+  top, bottom, left or right.
+
+* `C-b g ,` opens a menu allowing the pane to be moved.
+
+* `C-b g .` opens a menu allowing the pane to be moved and resized.
+
 #### Changing the current window
 
 There are several key bindings to change the current window of a session:
@@ -517,8 +545,8 @@ bindings:
   short time. Pressing one of the number keys before they disappear changes the
   active pane to the chosen pane, so `C-b q 1` will change to pane number 1.
 
-* `C-b o` moves to the next pane by pane number and `C-b C-o` swaps that pane
-  with the active pane, so they exchange positions and sizes in the window.
+* `C-b o` moves to the next pane by pane number and `C-b C-o` rotates the panes
+  in the window.
 
 These use the `select-pane` and `display-panes` commands.
 
@@ -842,6 +870,10 @@ Once the mouse is enabled:
 
 * Pressing the right button on a window or on the session name on the status
   line opens a similar menu for the window or session.
+
+* Dragging on a floating pane border moves or resize it.
+
+* Dragging with the `Ctrl` key held creates a new floating pane.
 
 ### Configuring tmux
 
