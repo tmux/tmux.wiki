@@ -225,15 +225,6 @@ items, to avoid any duplication of effort.
 - ([#2354](https://github.com/tmux/tmux/issues/2354)) Copy mode styles for the
   word and line.
 
-- unbind -d flag to restore key bindings to default, with -a to restore all.
-
-- In copy mode - should the bottom be the last used line? It can be annoying to
-  have to move the cursor through a load of empty space. It might be better to
-  draw a line at the bottom (already have code for this) and prevent the cursor
-  moving below it.
-
-- Support DECSLRM margins within tmux itself.
-
 - ([#1784](https://github.com/tmux/tmux/issues/1784)) A way to disable line
   wrap but preserve any trimmed content (so it can be viewed if the pane is
   made bigger).
@@ -245,12 +236,6 @@ items, to avoid any duplication of effort.
 
 - ([#918](https://github.com/tmux/tmux/issues/918)) A way to specify how panes
   are merged when one is killed. Could be an option to kill-pane.
-
-- Allow multiple targets either with multiple -t or by giving a pattern or both.
-
-- It would be nice to be able to remember the position in copy mode and go back
-  to the same place when entering it again. How would this work if the pane
-  scrolls? What about entering with the mouse?
 
 - ([#1868](https://github.com/tmux/tmux/issues/1868)) Vertical-only zoom.
 
