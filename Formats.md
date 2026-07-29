@@ -25,7 +25,7 @@ They are used widely, for example:
 
 - Menu content (`display-menu`).
 
-- Parse-time conditionals in the configuration file (`%if`).
+- Conditionals in the configuration file (`%if`).
 
 This document gives a description of their syntax with examples.
 
@@ -91,8 +91,9 @@ $ tmux display -p '##{pid}'
 #{pid}
 ~~~~
 
-Many formats have a single-character alias, such as `#S` for `#{session_name}`,
-but these can't be used with modifiers and their use is not encouraged.
+A few formats have a single-character alias, such as `#S` for
+`#{session_name}`, but these can't be used with modifiers and their use is not
+encouraged.
 
 ### Options and environment variables
 
@@ -280,8 +281,8 @@ $ tmux display -p '#{?@v,yes,no}'
 no
 $ tmux display -p '#{?#{==:#{@v},0},yes,no}'
 yes
-$ tmux display -p '#{?#{==:#{@v},0},#{@v} is true,#{@v} is false}'
-0 is true
+$ tmux display -p '#{?#{==:#{@v},0},#{@v} is zero,#{@v} is not zero}'
+0 is zero
 ~~~~
 
 The `?` operator can also check several conditions. The first true condition is
@@ -304,10 +305,7 @@ Formats support substitution through the `s` modifier. This is similar to
 to search for, the string to replace it with and a set of flags. Both the
 regular expression to search for and the string to replace with may be formats
 themselves. Patterns in brackets are expanded in the replacement by number
-(`\1`, `\2` and so on).
-
-Like `t` and `b` and `d`, the variable being replaced cannot be a format but
-must be a variable. Examples are:
+(`\1`, `\2` and so on). Examples are:
 
 ~~~~
 $ tmux set @v foobar
@@ -458,6 +456,8 @@ one period of 100 milliseconds, or for more periods if a count is given:
 ~~~~
 $ tmux set -g status-left '#{A/2:|,/,-,\\} '
 ~~~~
+
+`A` only applies to formats used in a status line.
 
 ### Loops
 
@@ -677,8 +677,8 @@ Format|Description|Version
 
 Format|Description|Version
 ---|---|---
-`#{b:variable}`|File name of path|2.2
-`#{d:variable}`|Directory name of path|2.2
+`#{b:variable}`|File name of path (as from *basename(3)*)|2.2
+`#{d:variable}`|Directory name of path (as from *dirname(3)*)|2.2
 `#{=N:variable}`|Trim to width N|1.9
 `#{=/N/format:variable}`|Trim to width N with a marker if trimmed|3.0
 `#{pN:variable}`|Pad to width N|3.1
@@ -694,8 +694,8 @@ Format|Description|Version
 `#{E:variable}`|Expand variable content|2.9
 `#{T:variable}`|Expand variable content with *strftime(3)* conversion specifiers|2.9
 `#{R:format,N}`|Repeat format N times|3.6
-`#{A:format,format...}`|Show one of a list of frames in turn|3.8
-`#{A/N:format,format...}`|Show each frame for N periods of 100 milliseconds|3.8
+`#{A:string,string...}`|Show one of a list of frames in turn|3.8
+`#{A/N:string,string...}`|Show each frame for N periods of 100 milliseconds|3.8
 `#{a:format}`|Convert a number to an ASCII character|3.2
 `#{c:format}`|Convert a colour to six-digit hexadecimal RGB|3.3
 `#{c/f:format}`|Convert a colour to an SGR escape sequence for the foreground|3.8
@@ -784,7 +784,8 @@ Format|Description|Version
 `#{O/w:format}`|Loop over window options|3.8
 `#{O/p:format}`|Loop over pane options|3.8
 `#{O/v:format}`|Loop over server options|3.8
-`#{O/g:format}`|Loop over global options, session options unless combined with `w`|3.8
+`#{O/g:format}`|Loop over global session options|3.8
+`#{O/gw:format}`|Loop over global window options|3.8
 `#{V:format}`|Loop over each session environment variable|3.8
 `#{V/s:format}`|Loop over session environment variables|3.8
 `#{V/g:format}`|Loop over global environment variables|3.8
@@ -794,6 +795,6 @@ Format|Description|Version
 
 Format|Description|Version
 ---|---|---
-`#{I/f:variable}`|Check if the client supports a terminal feature|3.8
-`#{I/c:variable}`|Check if the client has a terminfo capability|3.8
-`#{I/e:variable}`|Get a client environment variable|3.8
+`#{I/f:string}`|Check if the client supports a terminal feature|3.8
+`#{I/c:string}`|Check if the client has a terminfo capability|3.8
+`#{I/e:string}`|Get a client environment name|3.8
