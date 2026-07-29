@@ -492,7 +492,7 @@ in the window ("tiled panes"). A floating pane is created wth `C-b *`.
 
 `C-b @` will change a tiled pane to a floating pane and the other way round.
 
-Floating panes can be moved with the mouse by dragging on the top of left
+Floating panes can be moved with the mouse by dragging on the top or left
 border, or resized on the bottom or right border. There are also key bindings
 starting with `C-b g`:
 
