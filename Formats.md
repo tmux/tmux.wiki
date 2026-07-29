@@ -33,9 +33,6 @@ Formats are also documented in the manual
 [here](https://man.openbsd.org/tmux.1#FORMATS), together with a list of all the
 variables.
 
-Note that some of these features are only available in tmux 3.1 and later (most
-notably: padding and multiple `s` modifiers).
-
 ### Basic use
 
 A format is a string containing special directives contained in `#{}` which
@@ -141,6 +138,22 @@ Thu Nov 28 15:51:20 2019
 Thu Nov 28 07:41:05 2019
 ~~~~
 
+The `t` modifier can also take flags. `p` uses a concise human readable format,
+`r` shows a time relative to now, `d` shows the difference from now in seconds,
+and `f` uses a custom *strftime(3)*
+format:
+
+~~~~
+$ tmux display -p '#{t/p:window_activity}'
+Fri13
+$ tmux display -p '#{t/r:window_activity}'
+2h15m
+$ tmux display -p '#{t/d:window_activity}'
+8120
+$ tmux display -p '#{t/f/%H#:%M:window_activity}'
+13:52
+~~~~
+
 `b` and `d` trim the file and directory name from a path:
 
 ~~~~
@@ -194,6 +207,16 @@ $ tmux display -p '#{=|-5|...:@v}' # trimmed on the left
 ...oobar
 ~~~~
 
+The `n` modifier gives the length in bytes and `w` gives the display width:
+
+~~~~
+$ tmux set @v "foobar"
+$ tmux display -p '#{n:@v}'
+6
+$ tmux display -p '#{w:@v}'
+6
+~~~~
+
 ### Comparisons
 
 For comparison purposes, tmux considers the result of a format to be either
@@ -226,6 +249,25 @@ $ tmux display -p '#{&&:0,#{@v}}'
 0
 ~~~~
 
+They can take more than two arguments. `||` is true if any argument is true,
+and `&&` is true only if every argument is true:
+
+~~~~
+$ tmux display -p '#{||:0,,1,0}'
+1
+$ tmux display -p '#{&&:1,yes,0}'
+0
+~~~~
+
+`!` reverses a true or false value, and `!!` changes any value to `1` or `0`:
+
+~~~~
+$ tmux display -p '#{!:0}'
+1
+$ tmux display -p '#{!!:hello}'
+1
+~~~~
+
 A ternary choice operator `?` is also available. This is slightly different
 from the other comparison modifiers (it was implemented earlier) and has no
 colon between the operator and the condition to check. The condition is
@@ -240,6 +282,16 @@ $ tmux display -p '#{?#{==:#{@v},0},yes,no}'
 yes
 $ tmux display -p '#{?#{==:#{@v},0},#{@v} is true,#{@v} is false}'
 0 is true
+~~~~
+
+The `?` operator can also check several conditions. The first true condition is
+used, and a final unpaired value is used if no condition is true:
+
+~~~~
+$ tmux display -p '#{?0,no,#{l:1},yes,unknown}'
+yes
+$ tmux display -p '#{?0,no,,also no,unknown}'
+unknown
 ~~~~
 
 Inside the results of the choice operator, a comma can be inserted by escaping
@@ -290,9 +342,8 @@ xxxyyy
 
 ### Expressions
 
-In tmux 3.2 and later versions, some mathematical operations are available as
-format modifiers. These are given using the `e` modifier. The first argument is
-one of:
+Some mathematical operations are available as format modifiers. These are given
+using the `e` modifier. The first argument is one of:
 
 Argument|Operation
 ---|---
@@ -301,6 +352,13 @@ Argument|Operation
 `*`|Multiply
 `/`|Divide
 `m`|Modulus
+`%`|Modulus
+`==`|Equal
+`!=`|Not equal
+`<`|Less than
+`>`|Greater than
+`<=`|Less than or equal
+`>=`|Greater than or equal
 
 The second argument can be the flag `f` to use floating point numbers otherwise
 integers are used. The third argument is the number of decimal places to show
@@ -314,6 +372,25 @@ $ tmux display -p '#{e|+|:1,1}'
 2
 $ tmux display -p '#{e|/|f|4:10,3}'
 3.3333
+$ tmux display -p '#{e|>=|:10,3}'
+1
+~~~~
+
+The `N` modifier checks for a window name in the current session. With the `s`
+flag it checks for a session name instead:
+
+~~~~
+$ tmux display -p '#{N/w:#{window_name}}'
+1
+$ tmux display -p '#{N/s:mysession}'
+0
+~~~~
+
+The `a` modifier converts a number to an ASCII character:
+
+~~~~
+$ tmux display -p '#{a:98}'
+b
 ~~~~
 
 ### Matching and searching
@@ -321,7 +398,7 @@ $ tmux display -p '#{e|/|f|4:10,3}'
 The matching modifier `m` is similar to the comparison modifiers and compares
 two formats - the first is a pattern matched against the second. By default
 this expects an *fnmatch(3)* pattern, but the `r` flag specifies a regular
-expression. The `i` flag means case insensitive.
+expression. The `i` flag means case insensitive:
 
 ~~~~
 $ tmux set @v foobar
@@ -331,8 +408,20 @@ $ tmux display -p '#{m|ri:^FOO,#{@v}}'
 1
 ~~~~
 
+The `z` flag does a fuzzy match. This means each character must appear in order,
+but not necessarily together. The `p` flag also does a fuzzy match, but returns
+the matched positions:
+
+~~~~
+$ tmux display -p '#{m/z:fbr,foobar}'
+1
+$ tmux display -p '#{m/p:fbr,foobar}'
+0,3,5
+~~~~
+
 The `C` modifier searches for the given format in the pane content and returns
-the line number or zero if not found. 
+the line number or zero if not found. Like `m`, the `r` flag uses a regular
+expression and the `i` flag ignores case.
 
 ~~~~
 $ # xyz
@@ -342,18 +431,96 @@ $ tmux display -p '#{C|r:x.z}'
 2
 ~~~~
 
+### String conversions
+
+The `c` modifier converts a colour to a six-digit RGB value. With the `f` or
+`b` flag it gives the escape sequence to set the foreground or background
+colour:
+
+~~~~
+$ tmux display -p '#{c:#ff0000}'
+ff0000
+$ tmux display -p '#{c/f:red}text'
+text
+~~~~
+
+The `R` modifier repeats a format. The first argument is the format to repeat
+and the second is the number of times:
+
+~~~~
+$ tmux display -p '#{R:a,3}'
+aaa
+~~~~
+
+The `A` modifier shows one of a list of frames in turn. Each frame is shown for
+one period of 100 milliseconds, or for more periods if a count is given:
+
+~~~~
+$ tmux set -g status-left '#{A/2:|,/,-,\\} '
+~~~~
+
 ### Loops
 
-The `S`, `W` and `P` modifiers loop over every session, every window in the
-current session and every pane in the current window and expand the given
-format for each. `W` or `P` may be given a second format which is used for the
-current window and active pane. For example:
+The `S`, `W`, `P` and `L` modifiers loop over every session, every window in the
+current session, every pane in the current window and every client and expand
+the given format for each. `S`, `W` or `P` may be given a second format which is
+used for the active session, current window or active pane. For example:
 
 ~~~~
 $ tmux display -p '#{W:#{window_name} }'
 irssi mutt emacs ksh ksh ksh ksh ksh ksh emacs emacs ksh ksh ksh ksh ksh
 $ tmux display -p '#{W:#{window_name} ,--- }'
 irssi mutt emacs ksh ksh ksh ksh ksh --- emacs emacs ksh ksh ksh ksh ksh
+~~~~
+
+Inside a loop, `loop_index` is the position in the loop and `loop_last_flag` is
+true for the last item:
+
+~~~~
+$ tmux display -p '#{W:#{loop_index}:#{window_name}#{?loop_last_flag,,#, }}'
+0:irssi, 1:mutt, 2:emacs
+~~~~
+
+The loop modifiers can also take sort flags. `i` sorts by index, `n` by name,
+`t` by activity time and `r` reverses the order. Panes may also use `z` to sort
+by z-index:
+
+~~~~
+$ tmux display -p '#{S/n:#{session_name} }'
+0 work
+$ tmux display -p '#{P/ir:#{pane_index} }'
+2 1 0
+~~~~
+
+### Option and environment loops
+
+The `O` modifier loops over options. By default this means session options, but
+flags can be used to choose session (`s`), window (`w`), pane (`p`) or server
+(`v`) options. The `g` flag uses global options:
+
+~~~~
+$ tmux set -gw @myoption value
+$ tmux display -p '#{O/gw:#{?#{==:#{option_name},@myoption},#{option_name}=#{option_value},}}'
+@myoption=value
+~~~~
+
+Array options are looped once for each array item. The `option_array_key`,
+`option_array_index`, `option_array_first`, `option_array_last` and
+`option_array_count` formats describe the array item:
+
+~~~~
+$ tmux display -p '#{O/v:#{?#{&&:#{==:#{option_name},command-alias},#{option_array_first}},#{option_name}[#{option_array_key}],}}'
+command-alias[0]
+~~~~
+
+The `V` modifier loops over environment variables. By default this means the
+session environment; `g` uses the global environment and `c` uses the client
+environment:
+
+~~~~
+$ tmux set-environment -g FOO bar
+$ tmux display -p '#{V/g:#{?#{==:#{environ_name},FOO},#{environ_name}=#{environ_value},}}'
+FOO=bar
 ~~~~
 
 ### Literals and quoting
@@ -375,18 +542,44 @@ $ tmux display -p '#{q:@v}'
 \(\)
 ~~~~
 
+Flags change what is quoted. The `h` flag quotes hash characters for another
+format expansion, `a` quotes as tmux command arguments and `s` uses POSIX shell
+single quotes:
+
+~~~~
+$ tmux set @v '#{pane_title}'
+$ tmux display -p '#{q/h:@v}'
+##{pane_title}
+$ tmux set @v 'one two'
+$ tmux display -p '#{q/a:@v}'
+"one two"
+$ tmux display -p '#{q/s:@v}'
+'one two'
+~~~~
+
 ### Multiple expansion
 
 tmux has two modifiers which expand their result twice: `E` and `T`.
 `#{E:status-left}` will expand the contents of the `status-left` option. `T` is
-the same but also expands *strftime(3)* conversion specifiers (like `%H` and
-`%M`).
+the same but also expands *strftime(3)*
+conversion specifiers (like `%H` and `%M`).
 
 ~~~~
 $ tmux display -p '#{status-left}'
 [#{session_name}]
 $ tmux display -p '#{T:status-left}'
 [0]
+~~~~
+
+### Client lookups
+
+The `I` modifier looks at the client attached to the command. It expands to
+nothing if there is no client. `I/f` checks for a terminal feature, `I/c` checks
+for a terminfo capability and `I/e` gets a client environment variable:
+
+~~~~
+$ tmux display -p '#{I/f:RGB} #{I/c:smcup} #{I/e:SHELL}'
+1 1 /bin/ksh
 ~~~~
 
 ### Using formats together
@@ -474,7 +667,7 @@ Format|Description|Version
 `#{t/p:variable}`|Use a concise human readable format|3.2
 `#{t/r:variable}`|Show time relative to the current time|3.8
 `#{t/d:variable}`|Show the difference from the time to the current time in seconds|3.8
-`#{t/f/format:variable}`|Convert a time using a [strftime(3)](https://man.openbsd.org/OpenBSD-current/man3/strftime) format|3.2
+`#{t/f/format:variable}`|Convert a time using a *strftime(3)* format|3.2
 
 #### Strings
 
@@ -495,7 +688,7 @@ Format|Description|Version
 `#{q/a:variable}`|Quote as tmux command arguments|3.6
 `#{q/s:variable}`|Quote with POSIX shell single quotes|3.8
 `#{E:variable}`|Expand variable content|2.9
-`#{T:variable}`|Expand variable content with [strftime(3)](https://man.openbsd.org/OpenBSD-current/man3/strftime) conversion specifiers|2.9
+`#{T:variable}`|Expand variable content with *strftime(3)* conversion specifiers|2.9
 `#{R:format,N}`|Repeat format N times|3.6
 `#{A:format,format...}`|Show one of a list of frames in turn|3.8
 `#{A/N:format,format...}`|Show each frame for N periods of 100 milliseconds|3.8
