@@ -144,17 +144,8 @@ items, to avoid any duplication of effort.
 
 ### Small things
 
-- ([#5116](https://github.com/tmux/tmux/issues/5116)) Keep cursor fixed
-  relative to text in copy mode when using vi keys (not sure about emacs?).
-
-- ([#4915](https://github.com/tmux/tmux/issues/4915)) Expand colours like
-  styles in options.
-
 - ([#4127](https://github.com/tmux/tmux/issues/4127)) Support requesting OSC 12
   from outside terminal like OSC 10 and 11.
-
-- ([#3466](https://github.com/tmux/tmux/issues/3466)) Accept ANSI colour and
-  attribute sequences for styles where appropriate.
 
 - ([#2854](https://github.com/tmux/tmux/issues/2854)) Add a `monitor-input`
   option like `monitor-activity` but that only fires when the pane has not seen
@@ -168,12 +159,6 @@ items, to avoid any duplication of effort.
   formats. Should this be done by default or require a prefix (maybe a leading
   `+` or just look for `#{`)?
 
-- It would be nice if a menu item could be prefixed by a + (like - for
-  disabled) and this mean the menu should not be closed when it is selected,
-  instead the item text (or all items) should be regenerated. This would mean
-  toggle items could be implemented by having the item toggle an option which
-  caused a change in its text.
-
 - ([#2766](https://github.com/tmux/tmux/issues/2766)) A flag to select-window
   to create the window, or to new-window to select.
 
@@ -184,19 +169,8 @@ items, to avoid any duplication of effort.
   manual-or-smallest` which uses manual size only if there are no smaller
   clients.
 
-- It is annoying that -t= is still needed for select-window on the status line
-  when it is not needed for panes.
-
-- "After" hooks are missing for many commands that do not use CMD_AFTERHOOK.
-
-- A command in copy mode to toggle the selection.
-
 - ([#2205](https://github.com/tmux/tmux/issues/2205)) In copy mode, should add
   incremental search with regex (new commands).
-
-- When queueing notifications for control mode, there is no need to queue
-  session notifications for sessions other than the attached one. Similarly
-  for some window notifications.
 
 ### Medium things
 
@@ -222,20 +196,8 @@ items, to avoid any duplication of effort.
 - ([#3342](https://github.com/tmux/tmux/issues/3242)) Ability to synchronize
   the scrolling of two panes in copy mode.
 
-- ([#3258](https://github.com/tmux/tmux/issues/3258)) Server-wide list of last
-  used panes (and windows?) and mode to choose.
-
 - ([#3166](https://github.com/tmux/tmux/issues/3166)) A way to number matches
   in copy mode to easily select them, and default keys to number useful stuff.
-
-- More use of commands as their own objects:
-
-  - Pretty print commands from list-keys etc.
-
-  - Store commands in options (so thay can be pretty printed as well). Options
-    would be better if they were not tied to the table, so the options tree
-    allows any option to be any type, and set-option did the validation. Also
-    if array indexes could be strings.
 
 - ([#4814](https://github.com/tmux/tmux/issues/4814)) Reflow some or all of
   history on demand rather than the entire history every time.
@@ -263,17 +225,6 @@ items, to avoid any duplication of effort.
 - ([#2354](https://github.com/tmux/tmux/issues/2354)) Copy mode styles for the
   word and line.
 
-- Extend the active-pane flag to windows so a client can have an independent
-  current window. This can be similar to how it works for panes but is probably
-  more complicated. The idea would be to get rid of session groups.
-
-- Customize mode:
-  1) way to export option or tagged options to a file;
-  2) `e` key like in buffer mode to edit option value or key command in an editor popup;
-  3) way to add new user options;
-  4) way to add new key bindings;
-  5) 'd' on a header should restore entire key table to default.
-
 - unbind -d flag to restore key bindings to default, with -a to restore all.
 
 - In copy mode - should the bottom be the last used line? It can be annoying to
@@ -282,10 +233,6 @@ items, to avoid any duplication of effort.
   moving below it.
 
 - Support DECSLRM margins within tmux itself.
-
-- wait-for could do more, for example being able to wait for a pane to exit or
-  close (could use the existing notify code in some way). Also a flag for a
-  timeout or to stop waiting on a signal.
 
 - ([#1784](https://github.com/tmux/tmux/issues/1784)) A way to disable line
   wrap but preserve any trimmed content (so it can be viewed if the pane is
@@ -319,50 +266,9 @@ items, to avoid any duplication of effort.
 - ([#5136](https://github.com/tmux/tmux/issues/5136)) Support for notifications
   (in tmux itself and to pass through - a bit like the progress bar).
 
-- Extend `wait-for` to wait for any hook, for example `wait-for -H
-  pane-closed`.
-
-- An flag to new-pane to block and exit with the return code of the process in
-  a pane.
-
 ### Large things
-
-- More consistent command handling (at cost of breaking all configs);
-
-  - Commands given to other commands are all parsed immediately at parse time,
-    basically either they have to be {} or strings becomes treated like {}. So
-    if-shell and friends never get string arguments, only commands arguments.
-
-  - Parser tags string arguments as " or '.
-
-  - Before a command is executed, a callback is fired to get a format tree,
-    then each " argument has formats expanded (other stuff could be expanded at
-    the same time like \n which would simplify the parser).
-
-  - %% expansion would remain a second expansion step, it could also apply only to " arguments.
-
-  - All -F flags and inline format expansion become no-ops or removed.
-
-  - Options would need to support commands as native arguments for both user
-    options and hooks. This could be done without breaking any backwards
-    compatibility.
-
-  - command-alias is replaced with something else where the name and commands
-    are given separately so the commands can be parsed up front (more like a
-    function). An equivalent to the shell's argument accessor stuff like &#36;1 and
-    "&#36;@" would need to be expanded at execution time.
-
-  - I think some way to do execution type parsing would need to remain, an
-    equivalent of eval - maybe run -C stays like this.
-
-- Better layouts. For example it would be good if they were driven by hints
-  rather than fixed positions and could be automatically reapplied after
-  resize/split/kill. Pane options can be used.
 
 - ([#1269](https://github.com/tmux/tmux/issues/1269)) Store grids in
   blocks. Can be used to reflow on demand. Would be nice to revisit how
   history-limit works - would it be better as a global limit rather than per
   pane?
-
-- ([#2449](https://github.com/tmux/tmux/issues/2449)) Link panes into multiple
-  windows.
