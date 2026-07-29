@@ -444,7 +444,7 @@ The `find-window` command works by automatically generating a filter like this.
 
 ### Summary of modifiers
 
-The table below shows the syntax of the modifiers. The following fields are
+The tables below show the syntax of the modifiers. The following fields are
 used:
 
 - `variable` means a variable name only, such as `session_name` or `@foo`. This
@@ -460,23 +460,143 @@ used:
 
 - `string` means a string that is not expanded, such as `abc`.
 
-- `flags` is an optional set of single character flags.
+- `list` means comma-separated formats.
 
-Format|Description
----|---
-`#{t:variable}`|Time to human readable string
-`#{b:variable}`|File name of path
-`#{d:variable}`|Directory name of path
-`#{=N:variable}`|Trim to width N
-`#{=/N/format:variable}`|Trim to width N with a marker if trimmed
-`#{pN:variable}`|Pad to width N
-`#{==:format,format}`|Compare two formats (also `!=` `<` `>` `<=` `>=`)
-`#{?single,format,format}`|Choose from two formats
-`#{s/format/format/flags:variable}`|Substitute pattern with a string, flag `i`
-`#{m/flags:format,format}`|Match a pattern against a format, flags `r` and `i`
-`#{C/flags:format}`|Search for a format, flags `r` and `i`
-`#{P:format,format}`|Loop over each pane (also `S`, `W`)
-`#{l:string}`|Literal string
-`#{E:variable}`|Expand variable content
-`#{T:variable}`|Expand variable content with time conversion specifiers
-`#{q:variable}`|Quote special characters
+- `operator` means one of the operators shown in the description.
+
+- `flag` is a single character argument which changes the modifier behaviour.
+
+#### Time
+
+Format|Description|Version
+---|---|---
+`#{t:variable}`|Convert a time to a human readable string|2.2
+`#{t/p:variable}`|Use a concise human readable format|3.2
+`#{t/r:variable}`|Show time relative to the current time|3.8
+`#{t/d:variable}`|Show the difference from the time to the current time in seconds|3.8
+`#{t/f/format:variable}`|Convert a time using a [strftime(3)](https://man.openbsd.org/OpenBSD-current/man3/strftime) format|3.2
+
+#### Strings
+
+Format|Description|Version
+---|---|---
+`#{b:variable}`|File name of path|2.2
+`#{d:variable}`|Directory name of path|2.2
+`#{=N:variable}`|Trim to width N|1.9
+`#{=/N/format:variable}`|Trim to width N with a marker if trimmed|3.0
+`#{pN:variable}`|Pad to width N|3.1
+`#{n:single}`|Length in bytes|3.2
+`#{w:single}`|Display width|3.2
+`#{s/format/format:variable}`|Substitute pattern with a string|2.2
+`#{s/format/format/i:variable}`|Substitute pattern with a string, ignoring case|3.0
+`#{l:string}`|Literal string|2.9
+`#{q:variable}`|Quote shell special characters|2.9
+`#{q/h:variable}`|Quote hash characters|3.2
+`#{q/a:variable}`|Quote as tmux command arguments|3.6
+`#{q/s:variable}`|Quote with POSIX shell single quotes|3.8
+`#{E:variable}`|Expand variable content|2.9
+`#{T:variable}`|Expand variable content with [strftime(3)](https://man.openbsd.org/OpenBSD-current/man3/strftime) conversion specifiers|2.9
+`#{R:format,N}`|Repeat format N times|3.6
+`#{A:format,format...}`|Show one of a list of frames in turn|3.8
+`#{A/N:format,format...}`|Show each frame for N periods of 100 milliseconds|3.8
+`#{a:format}`|Convert a number to an ASCII character|3.2
+`#{c:format}`|Convert a colour to six-digit hexadecimal RGB|3.3
+`#{c/f:format}`|Convert a colour to an SGR escape sequence for the foreground|3.8
+`#{c/b:format}`|Convert a colour to an SGR escape sequence for the background|3.8
+
+#### Conditions
+
+Format|Description|Version
+---|---|---
+`#{?single,format,format}`|Choose from two formats|1.6
+`#{?single,format[,single,format...][,format]}`|Choose from multiple condition and result pairs, with optional default|3.6
+`#{==:format,format}`|Check if the first string is equal to the second|2.4
+`#{!=:format,format}`|Check if the first string is not equal to the second|2.4
+`#{<:format,format}`|Check if the first string is less than the second|3.0
+`#{>:format,format}`|Check if the first string is greater than the second|3.0
+`#{<=:format,format}`|Check if the first string is less than or equal to the second|3.0
+`#{>=:format,format}`|Check if the first string is greater than or equal to the second|3.0
+`#{&&:list}`|Boolean AND of one or more formats|3.6
+<code>#{&#124;&#124;:list}</code>|Boolean OR of one or more formats|3.6
+`#{!:format}`|Boolean NOT|3.6
+`#{!!:format}`|Convert to `1` or `0`|3.6
+
+#### Matching & Searching
+
+Format|Description|Version
+---|---|---
+`#{m:format,format}`|Match a glob pattern against a format|2.6
+`#{m/r:format,format}`|Match a regular expression against a format|3.0
+`#{m/i:format,format}`|Match ignoring case|3.0
+`#{m/z:format,format}`|Fuzzy match a pattern against a format|3.8
+`#{m/p:format,format}`|Fuzzy match and return matched positions|3.8
+`#{C:format}`|Search for a glob pattern in pane content|2.6
+`#{C/r:format}`|Search for a regular expression in pane content|3.0
+`#{C/i:format}`|Search in pane content ignoring case|3.0
+
+#### Expressions
+
+Format|Description|Version
+---|---|---
+<code>#{e&#124;+&#124;:format,format}</code>|Add two numbers|3.2
+<code>#{e&#124;-&#124;:format,format}</code>|Subtract two numbers|3.2
+<code>#{e&#124;*&#124;:format,format}</code>|Multiply two numbers|3.2
+<code>#{e&#124;/&#124;:format,format}</code>|Divide two numbers|3.2
+<code>#{e&#124;m&#124;:format,format}</code>|Calculate the modulus of two numbers|3.2
+<code>#{e&#124;%&#124;:format,format}</code>|Calculate the modulus of two numbers|3.2
+<code>#{e&#124;==&#124;:format,format}</code>|Check if the first number is equal to the second|3.2
+<code>#{e&#124;!=&#124;:format,format}</code>|Check if the first number is not equal to the second|3.2
+<code>#{e&#124;&lt;&#124;:format,format}</code>|Check if the first number is less than the second|3.2
+<code>#{e&#124;&gt;&#124;:format,format}</code>|Check if the first number is greater than the second|3.2
+<code>#{e&#124;&lt;=&#124;:format,format}</code>|Check if the first number is less than or equal to the second|3.2
+<code>#{e&#124;&gt;=&#124;:format,format}</code>|Check if the first number is greater than or equal to the second|3.2
+<code>#{e&#124;operator&#124;f:format,format}</code>|Use floating point numbers|3.2
+<code>#{e&#124;operator&#124;f&#124;N:format,format}</code>|Use floating point numbers with N decimal places|3.2
+`#{N:format}`|Check if a window name exists|3.2
+`#{N/w:format}`|Check if a window name exists|3.2
+`#{N/s:format}`|Check if a session name exists|3.2
+
+#### Loops
+
+Format|Description|Version
+---|---|---
+`#{S:format}`|Loop over each session|2.9
+`#{S/i:format}`|Loop over sessions sorted by index|3.6
+`#{S/n:format}`|Loop over sessions sorted by name|3.6
+`#{S/t:format}`|Loop over sessions sorted by last activity time|3.6
+`#{S/r:format}`|Loop over sessions in reverse order|3.6
+`#{S:format,format}`|Loop over sessions with a format for the active session|2.9
+`#{W:format}`|Loop over each window|2.9
+`#{W/i:format}`|Loop over windows sorted by index|3.6
+`#{W/n:format}`|Loop over windows sorted by name|3.6
+`#{W/t:format}`|Loop over windows sorted by last activity time|3.6
+`#{W/r:format}`|Loop over windows in reverse order|3.6
+`#{W:format,format}`|Loop over windows with a format for the current window|2.9
+`#{P:format}`|Loop over each pane|2.9
+`#{P/i:format}`|Loop over panes sorted by index|3.6
+`#{P/z:format}`|Loop over panes sorted by z-index|3.8
+`#{P/r:format}`|Loop over panes in reverse order|3.6
+`#{P:format,format}`|Loop over panes with a format for the active pane|2.9
+`#{L:format}`|Loop over each client|3.4
+`#{L/i:format}`|Loop over clients sorted by index|3.6
+`#{L/n:format}`|Loop over clients sorted by name|3.6
+`#{L/t:format}`|Loop over clients sorted by activity time|3.6
+`#{L/r:format}`|Loop over clients in reverse order|3.6
+`#{O:format}`|Loop over each session option|3.8
+`#{O/s:format}`|Loop over session options|3.8
+`#{O/w:format}`|Loop over window options|3.8
+`#{O/p:format}`|Loop over pane options|3.8
+`#{O/v:format}`|Loop over server options|3.8
+`#{O/g:format}`|Loop over global options, session options unless combined with `w`|3.8
+`#{V:format}`|Loop over each session environment variable|3.8
+`#{V/s:format}`|Loop over session environment variables|3.8
+`#{V/g:format}`|Loop over global environment variables|3.8
+`#{V/c:format}`|Loop over client environment variables|3.8
+
+#### Clients
+
+Format|Description|Version
+---|---|---
+`#{I/f:variable}`|Check if the client supports a terminal feature|3.8
+`#{I/c:variable}`|Check if the client has a terminfo capability|3.8
+`#{I/e:variable}`|Get a client environment variable|3.8
