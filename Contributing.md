@@ -126,17 +126,6 @@ items, to avoid any duplication of effort.
 
 ### Documentation
 
-- The getting started guide on the wiki need to be updated for 3.2 and later:
-
-  * using marked panes with tree mode
-
-- The advanced use guide is unfinished and also needs these added for 3.2 and
-  later:
-
-  * %local
-
-  * terminal-features
-
 - The modifier keys document on the wiki is out of date and needs to be updated
   for the new `extended-keys` behaviour.
 
