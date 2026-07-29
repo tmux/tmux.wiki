@@ -159,9 +159,6 @@ items, to avoid any duplication of effort.
   formats. Should this be done by default or require a prefix (maybe a leading
   `+` or just look for `#{`)?
 
-- ([#2766](https://github.com/tmux/tmux/issues/2766)) A flag to select-window
-  to create the window, or to new-window to select.
-
 - ([#2601](https://github.com/tmux/tmux/issues/2601)) A way to handle duplicate
   window targets (choose MRU?). Note sure if should be default or optional.
 
