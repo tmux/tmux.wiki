@@ -485,10 +485,10 @@ way as `new-session` and `new-window`.
 
 #### Floating panes
 
-A floating pane is created wth `C-b *`. Floating panes float above the other
-panes in the window ("tiled panes").
+Floating panes were introduced with tmux 3.8; they float above the other panes
+in the window ("tiled panes"). A floating pane is created wth `C-b *`.
 
-<img src="images/tmux_floating_panes.png" align="right" width=368 height=235>
+<img src="images/tmux_floating_pane.png" align="right" width=368 height=235>
 
 `C-b @` will change a tiled pane to a floating pane and the other way round.
 
@@ -496,7 +496,7 @@ Floating panes can be moved with the mouse by dragging on the top of left
 border, or resized on the bottom or right border. There are also key bindings
 starting with `C-b g`:
 
-<img src="images/tmux_floating_panes_menu.png" align="right" width=368 height=235>
+<img src="images/tmux_floating_pane_menu.png" align="right" width=368 height=235>
 
 * `C-b g 0` makes the pane take up the full window.
 
