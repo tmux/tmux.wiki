@@ -140,8 +140,6 @@ items, to avoid any duplication of effort.
 - The modifier keys document on the wiki is out of date and needs to be updated
   for the new `extended-keys` behaviour.
 
-- The format document needs newer features added.
-
 ### Small things
 
 - ([#4127](https://github.com/tmux/tmux/issues/4127)) Support requesting OSC 12

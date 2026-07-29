@@ -386,13 +386,6 @@ $ tmux display -p '#{N/s:mysession}'
 0
 ~~~~
 
-The `a` modifier converts a number to an ASCII character:
-
-~~~~
-$ tmux display -p '#{a:98}'
-b
-~~~~
-
 ### Matching and searching
 
 The matching modifier `m` is similar to the comparison modifiers and compares
@@ -432,6 +425,13 @@ $ tmux display -p '#{C|r:x.z}'
 ~~~~
 
 ### String conversions
+
+The `a` modifier converts a number to an ASCII character:
+
+~~~~
+$ tmux display -p '#{a:98}'
+b
+~~~~
 
 The `c` modifier converts a colour to a six-digit RGB value. With the `f` or
 `b` flag it gives the escape sequence to set the foreground or background
@@ -534,7 +534,7 @@ a
 ~~~~
 
 The `q` modifier quotes any special characters, typically used if the result is
-being passed as an argument to another command.
+being passed as an argument to another command:
 
 ~~~~
 $ tmux set @v '()'
@@ -578,8 +578,12 @@ nothing if there is no client. `I/f` checks for a terminal feature, `I/c` checks
 for a terminfo capability and `I/e` gets a client environment variable:
 
 ~~~~
-$ tmux display -p '#{I/f:RGB} #{I/c:smcup} #{I/e:SHELL}'
-1 1 /bin/ksh
+$ tmux display -p '#{I/f:RGB}'
+1
+$ tmux display -p '#{I/c:smcup}'
+1
+$ tmux display -p '#{I/e:SHELL}'
+/bin/ksh
 ~~~~
 
 ### Using formats together
