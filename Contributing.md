@@ -131,9 +131,6 @@ items, to avoid any duplication of effort.
 
 ### Small things
 
-- ([#4127](https://github.com/tmux/tmux/issues/4127)) Support requesting OSC 12
-  from outside terminal like OSC 10 and 11.
-
 - ([#3047](https://github.com/tmux/tmux/issues/3047)) Expand targets as
   formats. Should this be done by default or require a prefix (maybe a leading
   `+` or just look for `#{`)?
