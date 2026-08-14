@@ -1457,7 +1457,7 @@ further reading:
 
 * Session groups: the `-t` flag to `new-session`.
 
-* Respawing window and panes with `respawn-window` and `respawn-pane`.
+* Respawning window and panes with `respawn-window` and `respawn-pane`.
 
 * Custom menus with the `display-menu` command and custom prompts with
   `command-prompt` and `confirm-before`.
