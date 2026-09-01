@@ -216,3 +216,6 @@ items, to avoid any duplication of effort.
 - ([#1269](https://github.com/tmux/tmux/issues/1269)) &
   ([#4814](https://github.com/tmux/tmux/issues/4814)) Store grids in blocks.
   Can be used to reflow on demand.
+
+- Look at whether it is feasible to have the ability to attach remote sessions
+  using control mode.
