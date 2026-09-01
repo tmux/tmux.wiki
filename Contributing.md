@@ -64,13 +64,16 @@ ISC license.
 
 ### Use of AI
 
-Code written with the assistance of AI can be acceptable. However, the question
-of ownership and copyright of AI-produced work is not yet well-defined in law.
+Code written with the assistance of AI can be acceptable. However, this does
+mean *with the assistance of* - submitters should review and understand the
+changes themselves and be prepared to explain the code. PRs consisting of large
+dumps of unreviewed AI-generated code are not acceptable.
 
-Given this, in order for code produced with AI to be accepted, it must either
-be trivial enough to be not copyrightable (basic refactoring, one line bug
-fixes), or there must be a public statement available from the AI publisher
-showing they do not assert copyright over the work.
+The question of ownership and copyright of AI-produced work is not yet
+well-defined in law. Given this, in order for code produced with AI to be
+accepted, it must either be trivial enough to be not copyrightable (basic
+refactoring, one line bug fixes), or there must be a public statement available
+from the AI publisher showing they do not assert copyright over the work.
 
 #### GitHub Copilot
 
