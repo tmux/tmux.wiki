@@ -141,18 +141,10 @@ items, to avoid any duplication of effort.
 - ([#2601](https://github.com/tmux/tmux/issues/2601)) A way to handle duplicate
   window targets (choose MRU?). Note sure if should be default or optional.
 
-- ([#2671](https://github.com/tmux/tmux/issues/2671)) Add a `window-size
-  manual-or-smallest` which uses manual size only if there are no smaller
-  clients.
-
 - ([#2205](https://github.com/tmux/tmux/issues/2205)) In copy mode, should add
   incremental search with regex (new commands).
 
 ### Medium things
-
-- ([#4987](https://github.com/tmux/tmux/issues/4897)) Support
-  `menu-border-lines none` in the same way as popups - actually remove the
-  lines.
 
 - ([#4961](https://github.com/tmux/tmux/issues/4961)) Look into implementing
   some of the more complex vim key bindings in copy mode.
@@ -210,8 +202,6 @@ items, to avoid any duplication of effort.
 - ([#5003](https://github.com/tmux/tmux/issues/5003)) Detect URLs rather than
   relying only on OSC 8. There are probably also other things that would be
   useful for working with URLs.
-
-- ([#4910](https://github.com/tmux/tmux/issues/4910)) Vertical status line.
 
 - ([#1269](https://github.com/tmux/tmux/issues/1269)) &
   ([#4814](https://github.com/tmux/tmux/issues/4814)) Store grids in blocks.
