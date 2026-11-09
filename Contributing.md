@@ -3,7 +3,7 @@
 tmux is part of the OpenBSD base system and OpenBSD CVS is the primary source
 repository:
 
-https://cvsweb.openbsd.org/cgi-bin/cvsweb/src/usr.bin/tmux/
+https://cvsweb.openbsd.org/src/usr.bin/tmux/
 
 GitHub holds the portable tmux version. There are a few minor differences,
 mostly for portability.
