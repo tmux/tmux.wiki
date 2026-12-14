@@ -62,6 +62,16 @@ By contributing code to tmux it is implicit that the author hold the copyright
 (if the code change is copyrightable) and agree to it being licensed under the
 ISC license.
 
+### Credit
+
+If a real name is attached to the GitHub account, PR or email, that person
+should be credited in the OpenBSD commit message. If there is no real name but
+something that looks like a valid email address, it'll be used instead. Those
+who prefer to be truly anonymous (nickname only and users.noreply.github.com
+email address), will not be credited or credited only as "someone".
+
+Git "co-authored-by" trailers and other decoration will be ignored.
+
 ### Use of AI
 
 Code written with the assistance of AI can be acceptable. However, this does
